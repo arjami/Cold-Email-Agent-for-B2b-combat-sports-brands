@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TBF Lead Research Tool</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header>
+        <h1>TBF Lead Research + Cold Email Personalizer</h1>
+        <p>Upload an Excel lead sheet, review the preview, map columns, and generate personalized outreach.</p>
+      </header>
+
+      <section class="card">
+        <h2>1) Upload Lead Sheet</h2>
+        <input type="file" id="fileInput" accept=".xlsx" />
+        <div id="previewStatus" class="status"></div>
+      </section>
+
+      <section class="card" id="previewSection" hidden>
+        <h2>2) Preview First 10 Rows</h2>
+        <div class="table-wrapper">
+          <table id="previewTable"></table>
+        </div>
+      </section>
+
+      <section class="card" id="mappingSection" hidden>
+        <h2>3) Map Columns</h2>
+        <div class="mapping-grid">
+          <label>Brand
+            <select id="mapBrand"></select>
+          </label>
+          <label>Website
+            <select id="mapWebsite"></select>
+          </label>
+          <label>Contact Email
+            <select id="mapContact"></select>
+          </label>
+          <label>Notes (optional)
+            <select id="mapNotes"></select>
+          </label>
+          <label>Category (optional)
+            <select id="mapCategory"></select>
+          </label>
+        </div>
+      </section>
+
+      <section class="card" id="settingsSection" hidden>
+        <h2>4) Settings</h2>
+        <div class="mapping-grid">
+          <label>Tone
+            <select id="tone">
+              <option value="professional">Professional</option>
+              <option value="friendly">Friendly</option>
+              <option value="direct">Direct</option>
+            </select>
+          </label>
+          <label>Products
+            <select id="products">
+              <option value="boxing">Boxing</option>
+              <option value="mma">MMA</option>
+              <option value="muaythai">Muay Thai</option>
+              <option value="bjj">BJJ</option>
+              <option value="all">All</option>
+            </select>
+          </label>
+          <label>Max Leads / Run (<=30)
+            <input type="number" id="maxLeads" min="1" max="30" value="10" />
+          </label>
+        </div>
+        <button id="generateBtn">5) Generate</button>
+        <div id="generateStatus" class="status"></div>
+      </section>
+
+      <section class="card" id="resultsSection" hidden>
+        <div class="results-header">
+          <h2>6) Results</h2>
+          <button id="exportBtn">7) Export CSV</button>
+        </div>
+        <div id="results"></div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
