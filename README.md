@@ -42,6 +42,17 @@ npm start
 
 4. Visit `http://localhost:3000` in your browser.
 
+## Deploy on Vercel
+
+1. Push this repository to GitHub.
+2. In Vercel, create a new project and import the repo.
+3. Set environment variables in Vercel Project Settings:
+   - `OPENAI_API_KEY`
+   - `MODEL` (optional, defaults can be set by your code/env)
+4. Deploy.
+
+This project includes `vercel.json` and an `api/index.js` serverless entry that serves both API routes and static frontend files.
+
 ## Running Tests + Lint
 
 ```bash
